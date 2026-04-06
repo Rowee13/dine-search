@@ -38,9 +38,15 @@ export async function GET(request: NextRequest) {
     });
 
     if (!response.ok) {
-      const errorData = await response.json();
+      let errorMessage = "Failed to fetch restaurants";
+      try {
+        const errorData = await response.json();
+        errorMessage = errorData?.error?.description || errorMessage;
+      } catch {
+        // Yelp returned non-JSON error
+      }
       return NextResponse.json(
-        { error: errorData?.error?.description || "Failed to fetch restaurants" },
+        { error: errorMessage },
         { status: response.status }
       );
     }

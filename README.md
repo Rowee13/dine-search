@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DineSearch
+
+A web application that uses the Yelp API to find and display restaurants for any city on an interactive map.
+
+## Yelp API Setup
+
+1. Go to [https://www.yelp.com/developers](https://www.yelp.com/developers)
+2. Sign up or log in
+3. Click "Create New App" from the dashboard
+4. Fill in the required fields (app name, description, etc.)
+5. After creation, copy the **API Key** from your app's page
+6. Create a `.env.local` file in the project root:
+   ```
+   YELP_API_KEY=your_api_key_here
+   ```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+
+- npm
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Next.js** (App Router) — Framework
+- **TypeScript** — Type safety
+- **Tailwind CSS** — Styling
+- **Leaflet / react-leaflet** — Interactive map
+- **Yelp Fusion API v3** — Restaurant data
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How It Works
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. User enters a city name and clicks Search
+2. The app calls a Next.js API route (`/api/search`) which proxies the Yelp Fusion API
+3. Results (up to 20 restaurants within a 5-mile radius) are displayed as cards overlaid on a full-screen map
+4. Each restaurant shows: name, rating, address, and coordinates
+5. Map pins mark each restaurant's location with popups showing details
