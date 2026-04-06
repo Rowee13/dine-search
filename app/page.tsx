@@ -56,7 +56,7 @@ export default function Home() {
       </div>
 
       {/* Left panel — search bar + restaurant list */}
-      <div className="absolute top-4 left-2 sm:left-4 z-10 w-[calc(100%-1rem)] sm:w-64 md:w-72 lg:w-80 max-w-sm flex flex-col gap-2">
+      <div className="absolute top-4 bottom-4 left-2 sm:left-4 z-10 w-[calc(100%-1rem)] sm:w-64 md:w-72 lg:w-80 max-w-sm flex flex-col gap-2">
         <div className="bg-white/80 backdrop-blur-md rounded-xl p-3 lg:p-4 shadow-lg">
           <h1 className="text-lg lg:text-xl font-bold text-gray-900 mb-2">DineSearch</h1>
           <SearchBar
@@ -75,7 +75,7 @@ export default function Home() {
 
         {/* Restaurant list — same width, below search bar (tablet + desktop) */}
         {restaurants.length > 0 && (
-          <div className="hidden sm:block">
+          <div className="hidden sm:block min-h-0 flex-1 overflow-y-auto">
             <RestaurantList restaurants={restaurants} />
           </div>
         )}
