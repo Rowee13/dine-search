@@ -43,30 +43,35 @@ export default function Home() {
   };
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden">
-      {/* Full-screen map background */}
-      <div className="absolute inset-0 z-0">
-        <MapView restaurants={restaurants} />
-      </div>
+    <div className="flex flex-col h-screen w-screen overflow-hidden">
+      {/* Header — full width */}
+      <header className="bg-white shadow-md z-10 px-6 py-3">
+        <h1 className="text-2xl font-bold text-gray-900 text-center">DineSearch</h1>
+      </header>
 
-      {/* Search bar overlay — top center */}
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 w-full max-w-xl px-4">
-        <div className="bg-white/80 backdrop-blur-md rounded-xl p-4 shadow-lg">
-          <h1 className="text-xl font-bold text-gray-900 mb-2">DineSearch</h1>
-          <p className="text-gray-600 text-sm mb-3">Find restaurants in any city</p>
-          <SearchBar onSearch={handleSearch} isLoading={loading} />
-          {error && (
-            <p className="text-red-600 text-sm mt-2">{error}</p>
-          )}
+      {/* Map area — fills remaining space */}
+      <div className="relative flex-1">
+        <div className="absolute inset-0 z-0">
+          <MapView restaurants={restaurants} />
         </div>
-      </div>
 
-      {/* Restaurant list overlay — left side */}
-      {restaurants.length > 0 && (
-        <div className="absolute top-36 left-4 z-10 w-80">
-          <RestaurantList restaurants={restaurants} />
+        {/* Search bar overlay — top center */}
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 w-full max-w-xl px-4">
+          <div className="bg-white/80 backdrop-blur-md rounded-xl p-4 shadow-lg">
+            <SearchBar onSearch={handleSearch} isLoading={loading} />
+            {error && (
+              <p className="text-red-600 text-sm mt-2">{error}</p>
+            )}
+          </div>
         </div>
-      )}
+
+        {/* Restaurant list overlay — left side */}
+        {restaurants.length > 0 && (
+          <div className="absolute top-24 left-4 z-10 w-80">
+            <RestaurantList restaurants={restaurants} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
