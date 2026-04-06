@@ -46,61 +46,55 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden">
-      {/* Header — full width */}
-      <header className="bg-white shadow-md z-10 px-6 py-3">
-        <h1 className="text-2xl font-bold text-gray-900 text-center">DineSearch</h1>
-      </header>
+    <div className="relative h-screen w-screen overflow-hidden">
+      {/* Full-screen map background */}
+      <div className="absolute inset-0 z-0">
+        <MapView
+          restaurants={restaurants}
+          onMarkerClick={(restaurant) => setSelectedRestaurant(restaurant)}
+        />
+      </div>
 
-      {/* Map area — fills remaining space */}
-      <div className="relative flex-1">
-        <div className="absolute inset-0 z-0">
-          <MapView
-            restaurants={restaurants}
-            onMarkerClick={(restaurant) => setSelectedRestaurant(restaurant)}
+      {/* Left panel — search bar + restaurant list */}
+      <div className="absolute top-4 left-2 sm:left-4 z-10 w-[calc(100%-1rem)] sm:w-64 md:w-72 lg:w-80 max-w-sm flex flex-col gap-2">
+        <div className="bg-white/80 backdrop-blur-md rounded-xl p-3 lg:p-4 shadow-lg">
+          <h1 className="text-lg lg:text-xl font-bold text-gray-900 mb-2">DineSearch</h1>
+          <SearchBar
+            onSearch={handleSearch}
+            onClear={() => {
+              setRestaurants([]);
+              setError(null);
+              setSelectedRestaurant(null);
+            }}
+            isLoading={loading}
           />
+          {error && (
+            <p className="text-red-600 text-sm mt-2">{error}</p>
+          )}
         </div>
 
-        {/* Search bar overlay — top center */}
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 w-full max-w-xl px-2 md:px-4">
-          <div className="bg-white/80 backdrop-blur-md rounded-xl p-3 md:p-4 shadow-lg">
-            <SearchBar
-              onSearch={handleSearch}
-              onClear={() => {
-                setRestaurants([]);
-                setError(null);
-                setSelectedRestaurant(null);
-              }}
-              isLoading={loading}
-            />
-            {error && (
-              <p className="text-red-600 text-sm mt-2">{error}</p>
-            )}
-          </div>
-        </div>
-
-        {/* Restaurant list overlay — left side (desktop only) */}
+        {/* Restaurant list — same width, below search bar (tablet + desktop) */}
         {restaurants.length > 0 && (
-          <div className="absolute top-24 left-4 z-10 w-80 hidden md:block">
+          <div className="hidden sm:block">
             <RestaurantList restaurants={restaurants} />
           </div>
         )}
-
-        {/* Selected restaurant card — bottom (mobile only) */}
-        {selectedRestaurant && (
-          <div className="absolute bottom-4 left-4 right-4 z-10 md:hidden">
-            <div className="relative">
-              <button
-                onClick={() => setSelectedRestaurant(null)}
-                className="absolute -top-2 -right-2 bg-white rounded-full w-6 h-6 flex items-center justify-center shadow-md text-gray-500 hover:text-gray-800 text-sm z-20"
-              >
-                x
-              </button>
-              <RestaurantCard restaurant={selectedRestaurant} />
-            </div>
-          </div>
-        )}
       </div>
+
+      {/* Selected restaurant card — bottom (mobile only) */}
+      {selectedRestaurant && (
+        <div className="absolute bottom-4 left-4 right-4 z-10 sm:hidden">
+          <div className="relative">
+            <button
+              onClick={() => setSelectedRestaurant(null)}
+              className="absolute -top-2 -right-2 bg-white rounded-full w-6 h-6 flex items-center justify-center shadow-md text-gray-500 hover:text-gray-800 text-sm z-20"
+            >
+              x
+            </button>
+            <RestaurantCard restaurant={selectedRestaurant} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

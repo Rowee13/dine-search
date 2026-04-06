@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -40,13 +40,16 @@ function FitBounds({ restaurants }: { restaurants: Restaurant[] }) {
 }
 
 export default function MapView({ restaurants, onMarkerClick }: MapViewProps) {
-  const [mounted, setMounted] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    // Wait for DOM container to be available before mounting Leaflet
+    const frame = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
-  if (!mounted) return null;
+  if (!ready) return <div ref={containerRef} className="h-full w-full" />;
 
   return (
     <MapContainer
