@@ -53,24 +53,31 @@ export async function GET(request: NextRequest) {
 
     const data = await response.json();
 
-    const restaurants = data.businesses.map(
-      (biz: {
-        id: string;
-        name: string;
-        rating: number;
-        location: { display_address: string[] };
-        coordinates: { latitude: number; longitude: number };
-      }) => ({
-        id: biz.id,
-        name: biz.name,
-        rating: biz.rating,
-        address: biz.location.display_address.join(", "),
-        coordinates: {
-          latitude: biz.coordinates.latitude,
-          longitude: biz.coordinates.longitude,
-        },
-      })
-    );
+    const searchCity = city.trim().toLowerCase();
+
+    const restaurants = data.businesses
+      .filter(
+        (biz: { location: { city: string } }) =>
+          biz.location.city.toLowerCase() === searchCity
+      )
+      .map(
+        (biz: {
+          id: string;
+          name: string;
+          rating: number;
+          location: { display_address: string[] };
+          coordinates: { latitude: number; longitude: number };
+        }) => ({
+          id: biz.id,
+          name: biz.name,
+          rating: biz.rating,
+          address: biz.location.display_address.join(", "),
+          coordinates: {
+            latitude: biz.coordinates.latitude,
+            longitude: biz.coordinates.longitude,
+          },
+        })
+      );
 
     return NextResponse.json(restaurants);
   } catch {

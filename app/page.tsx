@@ -58,7 +58,14 @@ export default function Home() {
         {/* Search bar overlay — top center */}
         <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 w-full max-w-xl px-4">
           <div className="bg-white/80 backdrop-blur-md rounded-xl p-4 shadow-lg">
-            <SearchBar onSearch={handleSearch} isLoading={loading} />
+            <SearchBar
+              onSearch={handleSearch}
+              onClear={() => {
+                setRestaurants([]);
+                setError(null);
+              }}
+              isLoading={loading}
+            />
             {error && (
               <p className="text-red-600 text-sm mt-2">{error}</p>
             )}

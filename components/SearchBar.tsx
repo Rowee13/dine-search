@@ -4,10 +4,11 @@ import { useState } from "react";
 
 interface SearchBarProps {
   onSearch: (city: string) => void;
+  onClear: () => void;
   isLoading: boolean;
 }
 
-export default function SearchBar({ onSearch, isLoading }: SearchBarProps) {
+export default function SearchBar({ onSearch, onClear, isLoading }: SearchBarProps) {
   const [city, setCity] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -32,6 +33,16 @@ export default function SearchBar({ onSearch, isLoading }: SearchBarProps) {
         className="px-6 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
       >
         {isLoading ? "Searching..." : "Search"}
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          setCity("");
+          onClear();
+        }}
+        className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg font-medium hover:bg-gray-300 transition-colors"
+      >
+        Clear
       </button>
     </form>
   );
