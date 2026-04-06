@@ -39,12 +39,20 @@ export async function GET(request: NextRequest) {
 
     if (!response.ok) {
       let errorMessage = "Failed to fetch restaurants";
+      let errorCode = "";
       try {
         const errorData = await response.json();
         errorMessage = errorData?.error?.description || errorMessage;
+        errorCode = errorData?.error?.code || "";
       } catch {
         // Yelp returned non-JSON error
       }
+
+      if (errorCode === "LOCATION_NOT_FOUND") {
+        errorMessage =
+          "Could not find this location. Yelp covers 32 countries — some regions (e.g., South Korea, China) are not supported.";
+      }
+
       return NextResponse.json(
         { error: errorMessage },
         { status: response.status }
