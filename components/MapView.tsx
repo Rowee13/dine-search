@@ -21,6 +21,7 @@ L.Marker.prototype.options.icon = defaultIcon;
 
 interface MapViewProps {
   restaurants: Restaurant[];
+  onMarkerClick?: (restaurant: Restaurant) => void;
 }
 
 function FitBounds({ restaurants }: { restaurants: Restaurant[] }) {
@@ -38,7 +39,7 @@ function FitBounds({ restaurants }: { restaurants: Restaurant[] }) {
   return null;
 }
 
-export default function MapView({ restaurants }: MapViewProps) {
+export default function MapView({ restaurants, onMarkerClick }: MapViewProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -62,6 +63,9 @@ export default function MapView({ restaurants }: MapViewProps) {
         <Marker
           key={restaurant.id}
           position={[restaurant.coordinates.latitude, restaurant.coordinates.longitude]}
+          eventHandlers={{
+            click: () => onMarkerClick?.(restaurant),
+          }}
         >
           <Popup>
             <strong>{restaurant.name}</strong>

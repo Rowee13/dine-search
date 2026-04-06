@@ -4,6 +4,7 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import SearchBar from "@/components/SearchBar";
 import RestaurantList from "@/components/RestaurantList";
+import RestaurantCard from "@/components/RestaurantCard";
 import { Restaurant } from "@/types/restaurant";
 
 const MapView = dynamic(() => import("@/components/MapView"), { ssr: false });
@@ -12,11 +13,13 @@ export default function Home() {
   const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null);
 
   const handleSearch = async (city: string) => {
     setLoading(true);
     setError(null);
     setRestaurants([]);
+    setSelectedRestaurant(null);
 
     try {
       const response = await fetch(
@@ -52,17 +55,21 @@ export default function Home() {
       {/* Map area — fills remaining space */}
       <div className="relative flex-1">
         <div className="absolute inset-0 z-0">
-          <MapView restaurants={restaurants} />
+          <MapView
+            restaurants={restaurants}
+            onMarkerClick={(restaurant) => setSelectedRestaurant(restaurant)}
+          />
         </div>
 
         {/* Search bar overlay — top center */}
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 w-full max-w-xl px-4">
-          <div className="bg-white/80 backdrop-blur-md rounded-xl p-4 shadow-lg">
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 w-full max-w-xl px-2 md:px-4">
+          <div className="bg-white/80 backdrop-blur-md rounded-xl p-3 md:p-4 shadow-lg">
             <SearchBar
               onSearch={handleSearch}
               onClear={() => {
                 setRestaurants([]);
                 setError(null);
+                setSelectedRestaurant(null);
               }}
               isLoading={loading}
             />
@@ -72,10 +79,25 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Restaurant list overlay — left side */}
+        {/* Restaurant list overlay — left side (desktop only) */}
         {restaurants.length > 0 && (
-          <div className="absolute top-24 left-4 z-10 w-80">
+          <div className="absolute top-24 left-4 z-10 w-80 hidden md:block">
             <RestaurantList restaurants={restaurants} />
+          </div>
+        )}
+
+        {/* Selected restaurant card — bottom (mobile only) */}
+        {selectedRestaurant && (
+          <div className="absolute bottom-4 left-4 right-4 z-10 md:hidden">
+            <div className="relative">
+              <button
+                onClick={() => setSelectedRestaurant(null)}
+                className="absolute -top-2 -right-2 bg-white rounded-full w-6 h-6 flex items-center justify-center shadow-md text-gray-500 hover:text-gray-800 text-sm z-20"
+              >
+                x
+              </button>
+              <RestaurantCard restaurant={selectedRestaurant} />
+            </div>
           </div>
         )}
       </div>
